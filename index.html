@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ Công Cụ Tính Toán Lớp 10</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2ff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .trang-web {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #334155;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+    .cong-cu {
+      display: none;
+    }
+    .cong-cu.hien-thi {
+      display: block;
+    }
+    input, textarea, .nut-tinh {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      box-sizing: border-box;
+      font-size: 15px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .nut-tinh {
+      background: #16a34a;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .nut-tinh:hover {
+      background: #15803d;
+    }
+    .hop-kq {
+      margin-top: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="trang-web">
+    <h2>Công Cụ Tính Toán</h2>
+
+    <!-- VỊ TRÍ 1: THÊM NÚT MENU CHO CÔNG CỤ MỚI Ở ĐÂY -->
+    <div class="menu">
+      <button class="tab-btn active" onclick="chuyenTab('tab-ptb2', this)">PT Bậc Hai</button>
+      <button class="tab-btn" onclick="chuyenTab('tab-trungvi', this)">Số Trung Vị</button>
+    </div>
+
+    <!-- CÔNG CỤ 1: GIẢI PHƯƠNG TRÌNH BẬC HAI -->
+    <div id="tab-ptb2" class="cong-cu hien-thi">
+      <h3>Giải phương trình ax² + bx + c = 0</h3>
+      <input type="number" id="heSoA" placeholder="Nhập hệ số a">
+      <input type="number" id="heSoB" placeholder="Nhập hệ số b">
+      <input type="number" id="heSoC" placeholder="Nhập hệ số c">
+      <button class="nut-tinh" onclick="giaiPT()">Tính nghiệm</button>
+      <div id="kq-ptb2" class="hop-kq">Kết quả sẽ hiện ở đây...</div>
+    </div>
+
+    <!-- CÔNG CỤ 2: TÍNH SỐ TRUNG VỊ -->
+    <div id="tab-trungvi" class="cong-cu">
+      <h3>Tính số trung vị (Mₑ)</h3>
+      <textarea id="daySoTV" rows="3" placeholder="Nhập các số cách nhau bằng dấu phẩy hoặc dấu cách (VD: 5, 2, 9, 1, 7)"></textarea>
+      <button class="nut-tinh" onclick="tinhTrungVi()">Tính trung vị</button>
+      <div id="kq-trungvi" class="hop-kq">Kết quả sẽ hiện ở đây...</div>
+    </div>
+
+    <!-- VỊ TRÍ 2: DÁN KHUNG GIAO DIỆN CÔNG CỤ MỚI Ở ĐÂY -->
+
+  </div>
+
+  <script>
+    function chuyenTab(idTab, nutDuocBam) {
+      document.querySelectorAll(".cong-cu").forEach(el => el.classList.remove("hien-thi"));
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+
+      document.getElementById(idTab).classList.add("hien-thi");
+      nutDuocBam.classList.add("active");
+    }
+
+    function lamTron(so) {
+      const kq = Number(so.toFixed(4));
+      return kq === 0 ? 0 : kq;
+    }
+
+    function giaiPT() {
+      const a = parseFloat(document.getElementById("heSoA").value);
+      const b = parseFloat(document.getElementById("heSoB").value);
+      const c = parseFloat(document.getElementById("heSoC").value);
+      const hopKQ = document.getElementById("kq-ptb2");
+
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        hopKQ.innerHTML = "Vui lòng nhập đầy đủ a, b, c.";
+        return;
+      }
+      if (a === 0) {
+        if (b === 0) {
+          hopKQ.innerHTML = c === 0 ? "Phương trình có vô số nghiệm." : "Phương trình vô nghiệm.";
+        } else {
+          hopKQ.innerHTML = "Nghiệm bậc nhất: x = " + lamTron(-c / b);
+        }
+        return;
+      }
+
+      const delta = b * b - 4 * a * c;
+      if (delta < 0) {
+        hopKQ.innerHTML = `Δ = ${lamTron(delta)} → Phương trình vô nghiệm thực.`;
+      } else if (delta === 0) {
+        hopKQ.innerHTML = `Δ = 0 → Nghiệm kép: x = ${lamTron(-b / (2 * a))}`;
+      } else {
+        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+        hopKQ.innerHTML = `Δ = ${lamTron(delta)}<br>x₁ = ${lamTron(x1)}<br>x₂ = ${lamTron(x2)}`;
+      }
+    }
+
+    function tinhTrungVi() {
+      const chuoiNhap = document.getElementById("daySoTV").value.trim();
+      const hopKQ = document.getElementById("kq-trungvi");
+      const mangSo = chuoiNhap.split(/[\s,;]+/).filter(x => x !== "").map(Number);
+
+      if (mangSo.length === 0 || mangSo.some(Number.isNaN)) {
+        hopKQ.innerHTML = "Vui lòng chỉ nhập các số hợp lệ.";
+        return;
+      }
+
+      mangSo.sort((a, b) => a - b);
+      const n = mangSo.length;
+      let trungVi;
+
+      if (n % 2 === 1) {
+        trungVi = mangSo[Math.floor(n / 2)];
+      } else {
+        trungVi = (mangSo[n / 2 - 1] + mangSo[n / 2]) / 2;
+      }
+
+      hopKQ.innerHTML = `
+        <strong>Dãy đã sắp xếp:</strong> ${mangSo.join(", ")}<br>
+        <strong>Số trung vị Mₑ = ${Number(trungVi.toFixed(6))}</strong>
+      `;
+    }
+
+    // VỊ TRÍ 3: DÁN HÀM TÍNH TOÁN CỦA CÔNG CỤ MỚI Ở ĐÂY
+  </script>
+</body>
+</html>
